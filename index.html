@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abirechner</title>
+    <link rel="stylesheet" href="style.css" />
+    
+</head>
+<body>
+    <canvas id="snow"></canvas>
+    <div class="row" id="abifächer">
+        <div class="dropdown fachdropdown" data-name="lk1" data-placeholder="LK1"></div>
+        <div class="dropdown fachdropdown" data-name="lk2" data-placeholder="LK2"></div>
+        <div class="dropdown fachdropdown" data-name="abi3" data-placeholder="Drittes Abifach"></div>
+        <div class="dropdown fachdropdown" data-name="abi4" data-placeholder="Viertes Abifach"></div>
+        <div class="verificationlight red" id="abiverilight" style="margin-top:0.5rem;"></div>
+    </div>
+    <div class="row">
+        <table id="faechertable">
+            <tr>
+                <th>Q1</th>
+            </tr>
+            <tr>
+                <th>Q2</th>
+            </tr>
+        </table>
+        <div class="verificationlight red" id="kurswahlverilight" style="margin-top:2.5rem;"></div>
+    </div>
+    <table id="marktable">
+        <tr>
+            <th>Block1</th>
+        </tr>
+        <tr>
+            <th>Q1.1</th>
+        </tr>
+        <tr>
+            <th>Q1.2</th>
+        </tr>
+        <tr>
+            <th>Q2.1</th>
+        </tr>
+        <tr>
+            <th>Q2.2</th>
+        </tr>
+    </table>
+    <table id="abiplantable">
+        <tr>
+            <th>Block2</th>
+        </tr>
+        <tr>
+            <th>vorraussichtliche Abiklausurnoten</th>
+        </tr>
+    </table>
+    <h2 style="color:white;">Resultierende Abinote:</h2>
+    <p id="abinote" style="color:white;"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>
