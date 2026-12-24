@@ -1,6 +1,5 @@
 //some comments:
 //1. Doesnt work on timetables with more than 3 languag/science fields
-//2. It is possible to choose religion and then philo lk, dont do it havent testet it
 //3. comments are still missing
 //4. This code is a mess have luck finding anything
 
@@ -392,6 +391,10 @@ function updateMarktable(){
     // const verilight2=document.getElementById("abiverilight")
     // if(!(verilight1.classList.contains("red")||verilight1.classList.contains("red")))console.log(getpflichtkurse())
 }
+function getAbiFaecher(){
+    return filterarr(Array.from(document.querySelectorAll(".dropdown-box")).map((El)=>El.textContent),faecher.map((a)=>a.label))
+ 
+}
 /**
  * updates the table for the expectations of the Abi marks based on the current Abi-subjects
  */
@@ -640,7 +643,13 @@ function getpflichtkurse(){
 }
 
 
-
+function getothersubject(fach){
+    if(fach=="kun") return "Musik"
+    else if(fach=="mus") return "Kunst"
+    else if(fach=="rel") return "Philosophie"
+    else if(fach=="phi") return "Religion"
+    else return ""
+}
 
 
 function closeAll() {
@@ -655,7 +664,8 @@ function closeAll() {
  * @returns 
  */
 function fachclicken(fachEl){
-    if(fachEl.classList.contains("nichtErlaubt")||document.getElementById("q"+(3-fachEl.dataset.year)+fachEl.dataset.value).classList.contains("nichtErlaubt")) return
+    //if(fachEl.classList.contains("nichtErlaubt")||document.getElementById("q"+(3-fachEl.dataset.year)+fachEl.dataset.value).classList.contains("nichtErlaubt")||getAbiFaecher().includes(fachEl.textContent)) return
+    if(document.getElementById("q1"+fachEl.dataset.value).classList.contains("nichtErlaubt")||getAbiFaecher().includes(fachEl.textContent)) return
     if(fachEl.classList.contains("gewaehlt")){
         updateValidFaecher(fachEl);
         fachEl.classList.remove("gewaehlt");
@@ -708,7 +718,7 @@ function createFachDropdown(root) {
         li.textContent=opt.label;
         li.addEventListener("click",()=>{
             const fach=getFachByLabel(li.textContent);
-            box.textContent=li.textContent;
+
             abiFaecherValues[name]=opt.value;
             root.classList.remove("open");
             updateAbiVeriOut()
@@ -717,11 +727,11 @@ function createFachDropdown(root) {
 
                 if(["kun","mus","phi","rel"].includes(opt.value)){
                     fachEl.classList.remove("nichtErlaubt")
-                    if(i===0) fachclicked(fachEl)
+                    if(i===1) fachclicked(fachEl)
                 }
-                fachEl.classList.add("gewaehlt")
+                else fachEl.classList.add("gewaehlt")
             }
-            
+            box.textContent=li.textContent;
 
 
             
